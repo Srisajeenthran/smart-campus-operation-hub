@@ -1,0 +1,115 @@
+SMART CAMPUS OPERATIONS HUB – ARCHITECTURE REPORT
+(CODENAME: NEXUS PROTOCOL)
+
+1) SYSTEM CONTEXT & TOPOLOGY
+-------------------------------------------------------
+The Nexus Protocol architecture represents a premium 3-tier enterprise ecosystem engineered to synchronize physical university operations with a digital, high-fidelity control environment.
+
+- Actor Nodes:
+  - Standard Operator (USER)
+  - Operations Director (ADMIN)
+  - Maintenance Engineer (TECHNICIAN)
+
+- Presentation Tier (The Spatial Interface):
+  - Engineered utilizing React 18 and Vite.
+  - Implements a truly edge-to-edge browser canvas. Former restrictions like static sidebars have been eradicated in favor of floating, spatial elements (Top Command Bar, Bottom Navigation Dock).
+  - UI strictly enforces 'Extreme Glassmorphism', rendering data over ambient, moving background gradients (The Aurora Engine).
+  - Executes dynamic Light/Dark mode transitions on-the-fly via CSS variable mutations.
+
+- Application Tier (The Execution Layer):
+  - Spring Boot 3.x REST API handling all routing under `/api/v1/**`.
+  - Enforces absolute business integrity:
+    - Analyzes chronological overlaps for bookings.
+    - Manages ticket assignments and structural resolutions.
+    - Emits signals (notifications) instantly upon state transitions.
+
+- Data Persistence Tier:
+  - MongoDB document-oriented database serving as the core persistence matrix.
+  - Local server file systems configured for handling and serving strict multi-part image attachments linked to technical tickets.
+
+- Identity Provider Overlay:
+  - Integrated via Google OAuth2, ensuring the system leverages highly secure, enterprise-grade external authentication standards before granting localized session access.
+
+
+2) BACKEND LOGIC STRUCTURE (DTO & LAYERED MVC)
+---------------------------------------------------
+To guarantee maximum maintainability, the backend is strictly compartmentalized.
+
+- Gateway Controller Layer (com.smartcampus.controller):
+  - Operates purely as network translators. Method mappings accept raw HTTP requests, pass DTOs down, and return wrapped `ApiResponse<T>` objects.
+  - Devoid of all localized business logic.
+
+- Transport Object Layer (com.smartcampus.dto):
+  - Request DTOs carry `Jakarta Validation` limits (`@NotBlank`, `@Min`, `@Size`).
+  - Response DTOs sanitize internal database properties, dropping unnecessary metadata before returning JSON payloads to the web client.
+
+- Execution Service Layer (com.smartcampus.service):
+  - Houses the true "brain" of the Nexus Protocol.
+  - Booking validations run complex queries to determine if a requested timeslot intrudes on existing approved matrix coordinates.
+  - Generates cross-module interactions (e.g., Rejecting a ticket triggers the Notification Service automatically).
+
+- Persistence & Specification Layer (com.smartcampus.repository / specification):
+  - Spring Data MongoDB wrappers execute rapid document retrieval.
+  - Advanced JPA Specifications inject dynamic query parameters allowing highly specialized `WHERE` clauses from the frontend (e.g., filtering resources by type AND active status).
+
+- The Mapping Fabric (com.smartcampus.mapper):
+  - MapStruct is utilized extensively to automatically compile highly optimized mapping code to translate an Entity to a DTO instantly.
+
+- Global Error Interception (com.smartcampus.exception):
+  - A comprehensive `@ControllerAdvice` layer traps all system exceptions (e.g., `ConflictException`, `NotFoundException`).
+  - Converts errors into a standard, structured JSON object, preventing stack traces from leaking to the frontend.
+
+
+3) THE VISIONARY FRONTEND ARCHITECTURE
+----------------------------------------
+The React frontend has been radically overhauled from a standard SaaS dashboard into a fluid, spatial ecosystem.
+
+- Interface Aesthetics (Aurora Engine & Glassmorphism):
+  - Traditional Tailwind backgrounds were dismantled. We injected global CSS custom properties spanning `app.css`.
+  - `Dark Aurora`: Employs `#030305` black canvases populated with neon cyan and fuchsia atmospheric glows.
+  - `Light Aurora`: Transforms to pristine, frosted white environments with electric blue accents.
+  - All components leverage `backdrop-blur-[40px]` utility classes, creating a physical sensation of depth and immersion.
+
+- Navigational Geometry:
+  - Routing layout components (`AppShell.jsx`) cast aside the typical left-hand drawer.
+  - Global identity, command searching, notifications, and theme controls are parked strictly in a top-center floating glass header.
+  - Module navigation is parked in a fluid macOS-style bottom dock that magnifies operational icons upon interaction.
+  - These geometric adjustments allow dashboard analytics and resource catalogues to comfortably occupy 100% of the horizontal viewport on both desktop and mobile platforms.
+
+- Axios & Identity Syncing (src/api & src/store):
+  - Axios interceptors are wired globally. If a session token expires, the interceptor traps the 401 response and smoothly orchestrates a redirection mechanism.
+  - Redux toolkits distribute the active user's localized Identity and `Role` properties constantly across all reactive UI components.
+
+
+4) WORKFLOW MECHANICS: BOOKING STATE MACHINE
+--------------------------------------
+A synchronized state engine prevents scheduling chaos.
+
+States: PENDING → APPROVED / REJECTED / CANCELLED.
+
+Transitions:
+1) User Insertion: Analyzes chronological boundaries. Rejects requests where Start Time > End Time, or Capacity > Limit. State set to PENDING.
+2) Admin Approval: Performs a secondary, critical conflict evaluation. Transition to APPROVED. Emits success signal to user.
+3) Rejection Protocols: Demands an audit reason. Transition to REJECTED. Emits failure signal.
+
+
+5) WORKFLOW MECHANICS: MULTI-TIER TICKETING
+-----------------------------------------------
+The maintenance ticketing engine spans across multiple user roles.
+
+States: OPEN → IN_PROGRESS → RESOLVED → CLOSED / REJECTED.
+
+Transitions:
+1) User Incident Report: Captures geospatial logic, severity categorization, and multi-part image payloads. Status: OPEN.
+2) Admin Oversight: Assigns ticket to a specific `TECHNICIAN` identity.
+3) Executive Execution (Technician): Evaluates physical campus issue, logs resolution metrics, updates state to RESOLVED.
+4) Final Audit (Admin): Closes the incident, logging final timestamp. CLOSED.
+
+Comments matrix: At any point during the `OPEN` -> `RESOLVED` states, all attached members can post, edit, or remove communication logs attached directly to the Incident ID.
+
+
+6) ZERO-TRUST SECURITY FABRIC
+----------------------------------------------------
+- Handshake Protocol: Google OAuth2 initiates the chain. The backend consumes the identity matrix from Google and either hydrates a local user session or generates a new node with `USER` privileges.
+- Spring Security enforces path-based gating entirely isolated from the frontend.
+- Frontend React guards mirror these parameters, completely purging restricted UI elements from the DOM if the user lacks the necessary hierarchical role.

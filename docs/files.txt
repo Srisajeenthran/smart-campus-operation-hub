@@ -1,0 +1,145 @@
+# Project Component File Mapping (By Member Task)
+
+## Member 1: Facilities Catalogue + Resource Management Endpoints
+**Responsible for:** Managing the physical resources of the campus, including their details and administrative forms.
+
+### Frontend
+- **Pages (frontend/src/pages):**
+    - ResourceCataloguePage.jsx
+    - ResourceDetailsPage.jsx
+    - ResourceAdminFormPage.jsx
+    - AdminResourcesPage.jsx
+- **API (frontend/src/api):**
+    - resourcesApi.js
+
+### Backend
+- **Controller:** ResourceController.java
+- **Service:** ResourceService.java, ResourceServiceImpl.java
+- **Entity:** Resource.java
+
+---
+
+## Member 2: Booking Workflow + Conflict Checking
+**Responsible for:** The end-to-end process of requesting and managing resource bookings.
+
+### Frontend
+- **Pages (frontend/src/pages):**
+    - BookingRequestPage.jsx
+    - MyBookingsPage.jsx
+    - AdminBookingsPage.jsx
+- **Components (frontend/src/components/common):**
+    - BookingStatusBadge.jsx
+- **API (frontend/src/api):**
+    - bookingsApi.js
+
+### Backend
+- **Controller:** BookingController.java
+- **Service:** BookingService.java, BookingServiceImpl.java
+- **Entity:** Booking.java
+
+---
+
+## Member 3: Incident Tickets + Attachments + Technician Updates
+**Responsible for:** Ticketing system for maintenance and issues, including file attachments and technician dashboards.
+
+### Frontend
+- **Pages (frontend/src/pages):**
+    - TicketCreatePage.jsx
+    - TicketListPage.jsx
+    - TicketDetailsPage.jsx
+    - AdminTicketsPage.jsx
+    - TechnicianDashboardPage.jsx
+- **Components:**
+    - common/TicketStatusBadge.jsx
+    - tickets/StatusActionModal.jsx
+- **API (frontend/src/api):**
+    - ticketsApi.js
+
+### Backend
+- **Controllers:**
+    - TicketController.java
+    - TicketAttachmentController.java
+    - CommentController.java
+    - FileController.java
+- **Service:** TicketService.java, TicketServiceImpl.java
+- **Entities:**
+    - Ticket.java
+    - TicketAttachment.java
+    - TicketComment.java
+
+---
+
+## Member 4: Notifications + Role Management + OAuth Integration Improvements
+**Responsible for:** User authentication, authorization, profiles, notifications, and core security integration.
+
+### Frontend
+- **Pages (frontend/src/pages):**
+    - NotificationsPage.jsx
+    - AdminUsersPage.jsx
+    - ProfilePage.jsx
+    - LoginPage.jsx
+    - RegisterPage.jsx
+    - ForgotPasswordPage.jsx
+    - ResetPasswordPage.jsx
+    - OAuth2RedirectHandler.jsx
+- **Context (frontend/src/context):**
+    - AuthContext.jsx
+- **API (frontend/src/api):**
+    - notificationsApi.js
+    - adminUsersApi.js
+    - authApi.js
+    - profileApi.js
+
+### Backend
+- **Controllers:**
+    - NotificationController.java
+    - AdminUserController.java
+    - UserController.java
+    - AuthController.java
+    - ProfileController.java
+- **Services:**
+    - NotificationService.java, NotificationServiceImpl.java
+    - AdminUserService.java, AdminUserServiceImpl.java
+    - UserService.java, UserServiceImpl.java
+    - EmailService.java
+- **Entities:**
+    - Notification.java
+    - User.java
+    - Role.java
+    - PasswordResetToken.java
+- **Security (backend/src/main/java/com/smartcampus/security):**
+    - AppOidcUserPrincipal.java
+    - AppUserPrincipal.java
+    - CurrentUser.java
+    - CustomOAuth2UserService.java
+    - CustomOidcUserService.java
+    - JwtAuthFilter.java
+    - JwtUtils.java
+    - OAuth2AuthenticationSuccessHandler.java
+    - OAuth2UserProcessor.java
+    - SecurityConfig.java
+    - SecurityConstants.java
+    - UserDetailsServiceImpl.java
+    - UserPrincipal.java
+
+---
+
+## Shared / Core Infrastructure (For Reference)
+**Shared components and utilities used by everyone.**
+
+### Frontend Core
+- **Components:**
+    - common/ (Badge.jsx, Button.jsx, Card.jsx, Input.jsx, Select.jsx, Table.jsx, etc.)
+    - layout/ (AppShell.jsx, AuthLayout.jsx)
+    - ui/ (Badge.jsx, Card.jsx)
+- **Routing:** AppRoutes.jsx, RequireAuth.jsx
+- **State/Hooks:** store/, hooks/, ThemeContext.jsx
+- **Styles/Assets:** styles/, assets/, index.html, main.jsx
+- **Networking:** http.js
+
+### Backend Core
+- **Application:** SmartCampusApplication.java
+- **Configuration:** config/
+- **Data Transfer:** dto/, mapper/, enums/
+- **Handling:** exception/, util/, repository/
+- **Analytics:** AnalyticsController.java, AnalyticsService.java, analyticsApi.js

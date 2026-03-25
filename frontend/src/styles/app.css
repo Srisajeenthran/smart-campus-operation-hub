@@ -1,0 +1,355 @@
+@import "tailwindcss";
+
+@theme {
+  /* Fonts */
+  --font-sans: "Inter", "Outfit", ui-sans-serif, system-ui, -apple-system, sans-serif;
+
+  /* Theme Dynamic Variables */
+  --color-primary: var(--theme-primary);
+  --color-primary-hover: var(--theme-primary-hover);
+  --color-primary-active: var(--theme-primary-active);
+  --color-primary-soft: var(--theme-primary-soft);
+  --color-primary-border: var(--theme-primary-border);
+  
+  --color-secondary: var(--theme-secondary);
+
+  /* Neutrals */
+  --color-bg: var(--theme-bg);
+  --color-bg-alt: var(--theme-bg-alt);
+  --color-surface: var(--theme-surface);
+  --color-surface-soft: var(--theme-surface-soft);
+  --color-border: var(--theme-border);
+  --color-divider: var(--theme-divider);
+  
+  --color-text: var(--theme-text);
+  --color-text-secondary: var(--theme-text-secondary);
+  --color-muted: var(--theme-muted);
+  
+  --color-input-bg: var(--theme-input-bg);
+  --color-input-border: var(--theme-input-border);
+
+  /* Semantic Colors - Neon Enhanced */
+  --color-success: var(--theme-success);
+  --color-warning: var(--theme-warning);
+  --color-error: var(--theme-error);
+  --color-info: var(--theme-primary);
+
+  /* Shadows - Heavy Glass / Glow */
+  --shadow-soft: var(--theme-shadow-soft);
+  --shadow-card: var(--theme-shadow-card);
+  --shadow-premium: var(--theme-shadow-premium);
+  --shadow-glass: var(--theme-shadow-glass);
+  --shadow-glow: var(--theme-shadow-glow);
+}
+
+@layer base {
+  :root {
+    /* "Light Aurora" - Clean, Glass, Bright */
+    --theme-primary: #0070f3;
+    --theme-primary-hover: #0051a8;
+    --theme-primary-active: #003e82;
+    --theme-primary-soft: rgba(0, 112, 243, 0.1);
+    --theme-primary-border: rgba(0, 112, 243, 0.2);
+    --theme-secondary: #f30085;
+
+    --theme-success: #00a843;
+    --theme-warning: #eab308;
+    --theme-error: #e11d48;
+
+    --theme-bg: #f8fafc;
+    --theme-bg-alt: #ffffff;
+    --theme-surface: rgba(255, 255, 255, 0.7);
+    --theme-surface-soft: rgba(255, 255, 255, 0.95);
+    --theme-border: rgba(0, 0, 0, 0.06);
+    --theme-divider: rgba(0, 0, 0, 0.04);
+
+    --theme-text: #0f172a;
+    --theme-text-secondary: #475569;
+    --theme-muted: #94a3b8;
+
+    --theme-input-bg: rgba(255, 255, 255, 0.8);
+    --theme-input-border: rgba(0, 0, 0, 0.12);
+
+    --theme-shadow-soft: 0 4px 15px -2px rgba(0, 0, 0, 0.03);
+    --theme-shadow-card: 0 10px 30px -4px rgba(0, 0, 0, 0.05), inset 0 1px 0 0 rgba(255, 255, 255, 1);
+    --theme-shadow-premium: 0 20px 50px -12px rgba(0, 0, 0, 0.08), inset 0 1px 0 0 rgba(255, 255, 255, 1);
+    --theme-shadow-glass: 0 8px 32px 0 rgba(0, 0, 0, 0.04);
+    --theme-shadow-glow: 0 0 20px 0 rgba(0, 112, 243, 0.3);
+
+    --theme-glass-gradient: linear-gradient(135deg, rgba(255,255,255,0.8), rgba(255,255,255,0.1) 60%);
+    --theme-ambient-bg: 
+      radial-gradient(circle at 15% 50%, rgba(0, 112, 243, 0.04), transparent 30%),
+      radial-gradient(circle at 85% 30%, rgba(243, 0, 133, 0.04), transparent 30%),
+      radial-gradient(circle at 50% 100%, rgba(0, 255, 102, 0.04), transparent 30%),
+      linear-gradient(to bottom, #f8fafc, #f1f5f9);
+
+    --theme-btn-text: #ffffff;
+    --theme-btn-hover-text: #ffffff;
+    --theme-btn-hover-bg: #0051a8;
+
+    --theme-invert: none;
+    --theme-dock-bg: rgba(255, 255, 255, 0.85);
+    --theme-dock-item: rgba(0, 0, 0, 0.03);
+    --theme-dock-item-hover: rgba(0, 0, 0, 0.06);
+  }
+
+  .dark {
+    /* "Dark Aurora" */
+    --theme-primary: #00f0ff;
+    --theme-primary-hover: #00d0ff;
+    --theme-primary-active: #00b0ff;
+    --theme-primary-soft: rgba(0, 240, 255, 0.15);
+    --theme-primary-border: rgba(0, 240, 255, 0.3);
+    --theme-secondary: #ff00f0;
+
+    --theme-success: #00ff66;
+    --theme-warning: #ffb800;
+    --theme-error: #ff0055;
+
+    --theme-bg: #030305;
+    --theme-bg-alt: #0a0a0f;
+    --theme-surface: rgba(255, 255, 255, 0.03);
+    --theme-surface-soft: rgba(255, 255, 255, 0.07);
+    --theme-border: rgba(255, 255, 255, 0.08);
+    --theme-divider: rgba(255, 255, 255, 0.04);
+
+    --theme-text: #ffffff;
+    --theme-text-secondary: #a1a1aa;
+    --theme-muted: #52525b;
+
+    --theme-input-bg: rgba(0, 0, 0, 0.4);
+    --theme-input-border: rgba(255, 255, 255, 0.12);
+
+    --theme-shadow-soft: 0 4px 20px -2px rgba(0, 0, 0, 0.5);
+    --theme-shadow-card: 0 12px 40px -4px rgba(0, 0, 0, 0.8), inset 0 1px 0 0 rgba(255, 255, 255, 0.05);
+    --theme-shadow-premium: 0 24px 60px -12px rgba(0, 0, 0, 1), inset 0 1px 0 0 rgba(255, 255, 255, 0.08);
+    --theme-shadow-glass: 0 8px 32px 0 rgba(0, 0, 0, 0.6);
+    --theme-shadow-glow: 0 0 20px 0 rgba(0, 240, 255, 0.4);
+
+    --theme-glass-gradient: linear-gradient(135deg, rgba(255,255,255,0.2), transparent 60%);
+    --theme-ambient-bg: 
+      radial-gradient(circle at 15% 50%, rgba(0, 240, 255, 0.07), transparent 30%),
+      radial-gradient(circle at 85% 30%, rgba(255, 0, 240, 0.05), transparent 30%),
+      radial-gradient(circle at 50% 100%, rgba(0, 255, 102, 0.05), transparent 30%),
+      linear-gradient(to bottom, transparent, rgba(0,0,0,0.8));
+
+    --theme-btn-text: #000000;
+    --theme-btn-hover-text: #000000;
+    --theme-btn-hover-bg: #ffffff;
+
+    --theme-invert: invert(1) brightness(0.9) sepia(1) hue-rotate(180deg) saturate(3);
+    --theme-dock-bg: rgba(10, 10, 15, 0.5);
+    --theme-dock-item: rgba(255, 255, 255, 0.05);
+    --theme-dock-item-hover: rgba(255, 255, 255, 0.1);
+  }
+}
+
+/* Base resets & global styles */
+html, body, #root {
+  height: 100%;
+  background-color: var(--color-bg);
+}
+
+body {
+  font-family: var(--font-sans);
+  color: var(--color-text);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  background-image: var(--theme-ambient-bg);
+  background-attachment: fixed;
+  background-size: 100vw 100vh;
+  transition: background-color 0.5s ease, color 0.5s ease;
+}
+
+/* Scrollbar styling */
+.custom-scrollbar::-webkit-scrollbar {
+  width: 4px;
+  height: 4px;
+}
+.custom-scrollbar::-webkit-scrollbar-track {
+  background: transparent;
+}
+.custom-scrollbar::-webkit-scrollbar-thumb {
+  background: var(--color-border);
+  border-radius: 10px;
+}
+.custom-scrollbar::-webkit-scrollbar-thumb:hover {
+  background: var(--color-primary);
+}
+
+/* Animation utilities */
+@keyframes pageFadeIn {
+  from { opacity: 0; transform: translateY(20px) scale(0.99); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+.animate-fade-in-up {
+  animation: pageFadeIn 0.7s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@keyframes pulse-glow {
+  0%, 100% { box-shadow: 0 0 0 0 var(--color-primary-soft); }
+  50% { box-shadow: 0 0 20px 0 transparent; }
+}
+.animate-pulse-glow {
+  animation: pulse-glow 2s infinite;
+}
+
+/* Glassmorphism utility */
+.glass-surface {
+  @apply backdrop-blur-[40px] border shadow-glass;
+  border-color: var(--color-border);
+  background: var(--theme-dock-bg);
+}
+
+.glass-panel {
+  @apply backdrop-blur-2xl rounded-3xl border shadow-soft;
+  border-color: var(--color-border);
+  background: var(--color-surface);
+}
+
+/* Premium Card utility */
+.card-premium {
+  @apply rounded-3xl shadow-card backdrop-blur-2xl transition-all duration-500 overflow-hidden relative z-10 border;
+  background: var(--color-surface);
+  border-color: var(--color-border);
+}
+.card-premium::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0; bottom: 0;
+  border-radius: inherit;
+  padding: 1px;
+  background: var(--theme-glass-gradient);
+  -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  pointer-events: none;
+  z-index: -1;
+}
+.card-premium:hover {
+  @apply shadow-premium -translate-y-1;
+  border-color: var(--color-primary-border);
+  background: var(--color-surface-soft);
+}
+
+/* Premium Table System (Glass Style) */
+.table-container {
+  @apply w-full overflow-x-auto rounded-[2rem] border shadow-soft backdrop-blur-3xl;
+  background: var(--theme-dock-bg);
+  border-color: var(--color-border);
+}
+
+.table-premium {
+  @apply w-full text-left border-collapse;
+}
+
+.table-premium thead th {
+  @apply px-6 py-5 text-[10px] font-black uppercase tracking-[0.2em] border-b;
+  background: var(--color-surface-soft);
+  color: var(--color-text);
+  border-color: var(--color-border);
+}
+
+.table-premium tbody tr {
+  @apply transition-colors duration-300 border-b;
+  border-color: var(--color-divider);
+}
+
+.table-premium tbody tr:last-child {
+  @apply border-0;
+}
+
+.table-premium tbody tr:hover {
+  background: var(--color-surface-soft);
+}
+
+.table-premium tbody td {
+  @apply px-6 py-5 text-sm font-medium;
+  color: var(--color-text);
+}
+
+/* Modern Input/Select focus effect */
+.input-premium {
+  @apply w-full px-5 py-4 rounded-2xl transition-all duration-300 leading-normal shadow-inner backdrop-blur-xl border;
+  background: var(--color-input-bg);
+  border-color: var(--color-input-border);
+  color: var(--color-text);
+  @apply focus:outline-none focus:ring-2 focus:ring-[var(--color-primary-border)] focus:border-primary placeholder:text-[var(--color-muted)];
+}
+
+::-webkit-calendar-picker-indicator {
+  filter: var(--theme-invert);
+  cursor: pointer;
+  transition: opacity 0.2s ease;
+}
+
+option {
+  background-color: var(--color-bg-alt);
+  color: var(--color-text);
+}
+
+/* Button variants */
+.btn-premium {
+  @apply inline-flex items-center justify-center gap-2 px-6 py-3 rounded-2xl font-black transition-all duration-300 active:scale-95 disabled:opacity-50 disabled:pointer-events-none tracking-widest uppercase text-[10px];
+}
+
+.btn-premium-primary {
+  @apply shadow-lg transition-all;
+  background-color: var(--color-primary);
+  color: var(--theme-btn-text);
+  box-shadow: 0 10px 15px -3px var(--color-primary-soft);
+}
+.btn-premium-primary:hover {
+  background-color: var(--theme-btn-hover-bg);
+  color: var(--theme-btn-hover-text);
+  box-shadow: var(--shadow-glow);
+}
+
+.btn-premium-secondary {
+  @apply border transition-all shadow-sm hover:shadow-md backdrop-blur-xl;
+  background-color: var(--color-surface);
+  border-color: var(--color-border);
+  color: var(--color-text);
+}
+.btn-premium-secondary:hover {
+  background-color: var(--color-surface-soft);
+  border-color: var(--color-primary-border);
+}
+
+/* Typography Overrides */
+.text-label-premium {
+  @apply text-[10px] font-black uppercase tracking-[0.2em];
+  color: var(--color-muted);
+}
+
+.text-value-premium {
+  @apply text-sm font-black;
+  color: var(--color-text);
+}
+
+/* Cyber Neon Gradient Text */
+.text-gradient {
+  @apply bg-clip-text text-transparent bg-gradient-to-r from-[var(--color-primary)] to-[var(--color-secondary)];
+}
+
+/* Page Header Wrapper */
+.page-header {
+  @apply flex flex-col md:flex-row justify-between items-start md:items-center mb-12 gap-6;
+}
+.page-title {
+  @apply text-4xl font-black tracking-tighter;
+  color: var(--color-text);
+}
+
+.compact .input-premium {
+  @apply py-3 text-sm px-4;
+}
+.compact label {
+  @apply mb-2;
+}
+
+/* Utilities for overrides */
+.dark-force {
+  color-scheme: dark;
+}
